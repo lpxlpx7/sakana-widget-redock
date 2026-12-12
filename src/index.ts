@@ -2,7 +2,7 @@ import './index.scss';
 import SakanaWidget from 'sakana-widget';
 import type { SakanaWidgetOptions } from 'sakana-widget';
 
-import { svgMinimize, svgMove, svgRestore, svgSwitch } from './icons';
+import { svgMinimize, svgMove, svgRestore, svgSantaHat, svgSwitch } from './icons';
 import { clamp, readStorage, resolveElement, writeStorage } from './utils';
 
 export interface SakanaReDockPosition {
@@ -49,6 +49,10 @@ export interface SakanaReDockOptions {
    */
   labels?: Partial<SakanaReDockLabels>;
   /**
+   * show a Santa hat on the built-in characters (`takina` & `chisato`), default to `false`
+   */
+  santaHat?: boolean;
+  /**
    * options forwarded to the inner `SakanaWidget`
    */
   sakana?: SakanaWidgetOptions;
@@ -72,6 +76,7 @@ const defaultOptions = {
     restore: 'Restore widget',
     switch: 'Switch character',
   },
+  santaHat: false,
   sakana: {},
 };
 
@@ -265,6 +270,7 @@ class SakanaReDock {
    * sync the stand label and restore avatar with the current character
    */
   private _updateCharacterDom = () => {
+    if (this._domDock) this._domDock.dataset.character = this._character;
     if (this._domName) this._domName.textContent = this._character;
     if (this._domAvatar) {
       const image = SakanaWidget.getCharacter(this._character)?.image;
@@ -556,6 +562,15 @@ class SakanaReDock {
       ...this._options.sakana,
       character: this._character,
     }).mount(this._domMount!);
+    if (this._options.santaHat) {
+      const img = this._domMount!.querySelector('.sakana-widget-img');
+      if (img) {
+        const hat = createElement('sakana-redock-hat', 'span');
+        hat.setAttribute('aria-hidden', 'true');
+        hat.innerHTML = svgSantaHat;
+        img.appendChild(hat);
+      }
+    }
     this._updateCharacterDom();
 
     this._domMinimize!.addEventListener('click', this._onMinimizeClick);
