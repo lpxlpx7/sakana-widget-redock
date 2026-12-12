@@ -76,12 +76,14 @@ test('the stand switches characters and updates its label and avatar', () => {
 
   switcher.click();
   expect(dock.character).toBe('chisato');
+  expect(root.dataset.character).toBe('chisato');
   expect(root.querySelector('.sakana-redock-name').textContent).toBe('chisato');
   expect(root.querySelector('.sakana-redock-avatar').style.backgroundImage).toContain('data:image');
   expect(switcher.classList.contains('sakana-redock-switch--swap')).toBe(true);
 
   switcher.click();
   expect(dock.character).toBe('takina');
+  expect(root.dataset.character).toBe('takina');
 });
 
 test('setCharacter rejects unknown characters', () => {
@@ -242,4 +244,23 @@ test('unmount removes the dock and destroy is an alias', () => {
 
 test('throws on an invalid mounting element', () => {
   expect(() => new SakanaReDock().mount('#missing')).toThrow('Invalid mounting element');
+});
+
+test('omits the Santa hat by default and mounts it when santaHat is enabled', () => {
+  mount();
+  expect(document.querySelector('.sakana-redock-hat')).toBeNull();
+  docks.pop().unmount();
+
+  const dock = mount({ santaHat: true });
+  const root = document.querySelector('.sakana-redock');
+  const hat = root.querySelector('.sakana-widget-img .sakana-redock-hat');
+
+  expect(root.dataset.character).toBe('takina');
+  expect(hat).not.toBeNull();
+  expect(hat.getAttribute('aria-hidden')).toBe('true');
+  expect(hat.querySelector('svg')).not.toBeNull();
+
+  dock.setCharacter('chisato');
+  expect(root.dataset.character).toBe('chisato');
+  expect(root.querySelector('.sakana-widget-img .sakana-redock-hat')).toBe(hat);
 });
