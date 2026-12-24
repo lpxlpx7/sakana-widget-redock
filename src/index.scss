@@ -110,6 +110,41 @@ $ease-in: cubic-bezier(0.45, 0, 0.7, 0.4);
   }
 }
 
+/* santa hat */
+
+.sakana-redock-hat {
+  position: absolute;
+  top: var(--sakana-redock-hat-top, -15%);
+  left: var(--sakana-redock-hat-left, 21%);
+  display: none;
+  width: var(--sakana-redock-hat-width, 47%);
+  aspect-ratio: 120 / 96;
+  pointer-events: none;
+  transform: scaleX(var(--sakana-redock-hat-flip, 1))
+    rotate(var(--sakana-redock-hat-rotate, 7.5deg));
+  transform-origin: 45% 80%;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.sakana-redock[data-character='takina'] .sakana-redock-hat {
+  display: block;
+}
+
+// scaleX(-1) mirrors the rotation sign, so +4deg tilts -4deg CCW to match Chisato's headband
+.sakana-redock[data-character='chisato'] .sakana-redock-hat {
+  --sakana-redock-hat-left: 32.5%;
+  --sakana-redock-hat-top: -7.5%;
+  --sakana-redock-hat-width: 27%;
+  --sakana-redock-hat-rotate: 4deg;
+  --sakana-redock-hat-flip: -1;
+  display: block;
+}
+
 /* toolbar */
 
 .sakana-redock-toolbar {

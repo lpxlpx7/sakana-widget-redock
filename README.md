@@ -195,6 +195,10 @@ export interface SakanaReDockOptions {
    */
   labels?: Partial<{ move: string; minimize: string; restore: string; switch: string }>;
   /**
+   * show a Santa hat on the built-in characters (`takina` & `chisato`), default to `false`
+   */
+  santaHat?: boolean;
+  /**
    * options forwarded to the inner `SakanaWidget`
    */
   sakana?: SakanaWidgetOptions;
